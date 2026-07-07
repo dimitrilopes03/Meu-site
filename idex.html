@@ -1,1 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Visual de Redes para Automação</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .tabs-container {
+            display: flex;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 20px;
+            background: #f5f5f5;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .tab-button:hover {
+            background: #efefef;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .content {
+            padding: 40px 20px;
+            min-height: 600px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards para Cabos */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p {
+            font-size: 0.95em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            font-size: 2em;
+        }
+
+        .card-details {
+            display: none;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .card-details.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 500px;
+            }
+        }
+
+        /* Botões para Topologias */
+        .topology-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .topology-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 25px;
+            border-radius: 12px;
+            font-size: 1.3em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .topology-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .topology-content {
+            display: none;
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .topology-content.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .topology-content h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .topology-content p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1em;
+        }
+
+        .advantages, .disadvantages {
+            margin-top: 15px;
+        }
+
+        .advantages h4, .disadvantages h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .advantages ul, .disadvantages ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .advantages li, .disadvantages li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+
+        .advantages li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .disadvantages li:before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            color: #dc3545;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .close-btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 15px;
+            border: none;
+            transition: background 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #764ba2;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-button {
+                font-size: 0.95em;
+                padding: 15px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ Guia Visual de Redes para Automação</h1>
+            <p>Aprenda sobre infraestrutura de rede para ambientes industriais</p>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-button active" onclick="switchTab('cabos')">
+                🔌 Cabos Industriais
+            </button>
+            <button class="tab-button" onclick="switchTab('topologias')">
+                🌐 Topologias
+            </button>
+        </div>
+
+        <div class="content">
+            <!-- ABA 1: CABOS INDUSTRIAIS -->
+            <div id="cabos" class="tab-content active">
+                <h2 style="color: #667eea; margin-bottom: 25px; font-size: 1.8em;">
+                    🔌 Cabos Industriais
+                </h2>
+                <p style="color: #666; margin-bottom: 25px; font-size: 1em;">
+                    Clique em cada card para saber como os diferentes tipos de cabos são utilizados na fábrica:
+                </p>
+
+                <div class="cards-grid">
+                    <!-- Card 1: Par Trançado -->
+                    <div class="card" onclick="toggleCard(this)">
+                        <h3>
+                            <span class="card-icon">🔗</span>
+                            Par Trançado
+                        </h3>
+                        <p>Cabo Ethernet comum</p>
+                        <div class="card-details">
+                            <strong>Onde é usado na fábrica:</strong><br><br>
+                            O par trançado é o tipo de cabo mais comum nas fábricas modernas. É usado para conectar computadores, painéis de controle, sensores e máquinas ao sistema de rede central. Muito utilizado em sistemas de automação que precisam de comunicação rápida e confiável em curtas e médias distâncias (até 100 metros).
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Fibra Óptica -->
+                    <div class="card" onclick="toggleCard(this)">
+                        <h3>
+                            <span class="card-icon">💡</span>
+                            Fibra Óptica
+                        </h3>
+                        <p>Transmissão por luz</p>
+                        <div class="card-details">
+                            <strong>Onde é usado na fábrica:</strong><br><br>
+                            A fibra óptica é ideal para ambientes industriais com muita interferência eletromagnética (motores, transformadores). É usada para conectar edifícios diferentes, estabelecer longas distâncias com alta velocidade e segurança, e em áreas com risco de explosão. Oferece imunidade a interferências e maior largura de banda que cabos de cobre.
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Wireless -->
+                    <div class="card" onclick="toggleCard(this)">
+                        <h3>
+                            <span class="card-icon">📡</span>
+                            Wireless
+                        </h3>
+                        <p>Comunicação sem fio</p>
+                        <div class="card-details">
+                            <strong>Onde é usado na fábrica:</strong><br><br>
+                            Wireless (Wi-Fi, 5G, LoRaWAN) é usado para dispositivos móveis, como tablets de inspeção, leitores de código de barras e robôs autônomos. Oferece flexibilidade para equipamentos que se movem pelo chão de fábrica. Ideal para IoT e monitoramento remoto de máquinas, reduzindo custos com cabeamento.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 2: TOPOLOGIAS -->
+            <div id="topologias" class="tab-content">
+                <h2 style="color: #667eea; margin-bottom: 25px; font-size: 1.8em;">
+                    🌐 Topologias de Rede
+                </h2>
+                <p style="color: #666; margin-bottom: 25px; font-size: 1em;">
+                    Clique em cada layout para ver uma explicação detalhada:
+                </p>
+
+                <div class="topology-buttons">
+                    <button class="topology-btn" onclick="toggleTopology('estrela')">
+                        ⭐ Layout em Estrela
+                    </button>
+                    <button class="topology-btn" onclick="toggleTopology('barramento')">
+                        ═══ Layout em Barramento
+                    </button>
+                </div>
+
+                <!-- Conteúdo Estrela -->
+                <div id="estrela" class="topology-content">
+                    <h3>⭐ Topologia em Estrela</h3>
+                    <p>
+                        <strong>O que é:</strong> Um servidor central (controlador/PLC) conecta-se a todos os outros dispositivos. Cada máquina, sensor e painel tem sua própria linha de comunicação dedicada com o centro.
+                    </p>
+                    
+                    <div class="advantages">
+                        <h4>✓ Vantagens para o Chão de Fábrica:</h4>
+                        <ul>
+                            <li><strong>Confiabilidade:</strong> Se um cabo falhar, apenas um equipamento é afetado</li>
+                            <li><strong>Fácil identificação de falhas:</strong> Problemas em um dispositivo não afetam os outros</li>
+                            <li><strong>Performance consistente:</strong> Cada dispositivo tem bandwidth dedicado</li>
+                            <li><strong>Segurança:</strong> Controle centralizado facilita gerenciamento de acesso</li>
+                            <li><strong>Escalabilidade:</strong> Adicionar novos equipamentos é simples</li>
+                        </ul>
+                    </div>
+
+                    <div class="disadvantages">
+                        <h4>✗ Desvantagens para o Chão de Fábrica:</h4>
+                        <ul>
+                            <li><strong>Mais cabos:</strong> Requer muito mais cabeamento até o centro</li>
+                            <li><strong>Custo inicial alto:</strong> Mais caro em grandes plantas</li>
+                            <li><strong>Ponto único de falha:</strong> Se o servidor central falhar, tudo cai</li>
+                            <li><strong>Complexidade de instalação:</strong> Requer planejamento cuidadoso de roteamento</li>
+                        </ul>
+                    </div>
+
+                    <button class="close-btn" onclick="toggleTopology('estrela')">Fechar</button>
+                </div>
+
+                <!-- Conteúdo Barramento -->
+                <div id="barramento" class="topology-content">
+                    <h3>═══ Topologia em Barramento</h3>
+                    <p>
+                        <strong>O que é:</strong> Um único cabo principal (barramento) conecta todos os dispositivos em série. Os dados trafegam pelo barramento e os equipamentos "escutam" as mensagens destinadas a eles.
+                    </p>
+                    
+                    <div class="advantages">
+                        <h4>✓ Vantagens para o Chão de Fábrica:</h4>
+                        <ul>
+                            <li><strong>Menos cabeamento:</strong> Um único cabo principal reduz custos</li>
+                            <li><strong>Custo inicial baixo:</strong> Mais econômico para pequenas e médias plantas</li>
+                            <li><strong>Instalação simples:</strong> Menos complexa de colocar em prática</li>
+                            <li><strong>Flexibilidade:</strong> Fácil adicionar novos nós ao barramento</li>
+                        </ul>
+                    </div>
+
+                    <div class="disadvantages">
+                        <h4>✗ Desvantagens para o Chão de Fábrica:</h4>
+                        <ul>
+                            <li><strong>Falha do barramento:</strong> Se o cabo principal falhar, toda a rede cai</li>
+                            <li><strong>Diagnóstico complexo:</strong> Difícil identificar qual dispositivo tem problema</li>
+                            <li><strong>Colisão de dados:</strong> Múltiplos dispositivos transmitindo podem causar conflitos</li>
+                            <li><strong>Velocidade limitada:</strong> Todos compartilham a mesma largura de banda</li>
+                            <li><strong>Menor performance:</strong> Latência aumenta com mais dispositivos</li>
+                        </ul>
+                    </div>
+
+                    <button class="close-btn" onclick="toggleTopology('barramento')">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Esconde todas as abas
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove classe active de todos os botões
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Mostra a aba selecionada
+            document.getElementById(tabName).classList.add('active');
+
+            // Ativa o botão correspondente
+            event.target.classList.add('active');
+
+            // Fecha qualquer conteúdo aberto
+            const topologyContents = document.querySelectorAll('.topology-content');
+            topologyContents.forEach(content => content.classList.remove('show'));
+
+            const cards = document.querySelectorAll('.card-details');
+            cards.forEach(card => card.classList.remove('show'));
+        }
+
+        function toggleCard(cardElement) {
+            const details = cardElement.querySelector('.card-details');
+            
+            // Fecha todos os outros cards
+            document.querySelectorAll('.card-details').forEach(detail => {
+                if (detail !== details) {
+                    detail.classList.remove('show');
+                }
+            });
+
+            // Abre/fecha o card clicado
+            details.classList.toggle('show');
+        }
+
+        function toggleTopology(topologyName) {
+            const content = document.getElementById(topologyName);
+            
+            // Fecha outros conteúdos abertos
+            document.querySelectorAll('.topology-content').forEach(tc => {
+                if (tc.id !== topologyName) {
+                    tc.classList.remove('show');
+                }
+            });
+
+            // Abre/fecha o conteúdo clicado
+            content.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
